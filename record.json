@@ -1,0 +1,23 @@
+[
+    {
+        "Member ID": 1,
+        "Book ID": 1,
+        "From Date": "2026-05-12",
+        "To Date": "2026-05-26",
+        "Returned": false
+    },
+    {
+        "Member ID": 1,
+        "Book ID": 2,
+        "From Date": "2026-05-12",
+        "To Date": "2026-05-26",
+        "Returned": true
+    },
+    {
+        "Member ID": 1,
+        "Book ID": 2,
+        "From Date": "2026-05-12",
+        "To Date": "2026-05-26",
+        "Returned": false
+    }
+]

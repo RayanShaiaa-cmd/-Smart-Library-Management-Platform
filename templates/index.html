@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Pro Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .tabs { display: flex; gap: 20px; margin-bottom: 30px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
+        .tab-btn { background: none; border: none; color: var(--text-dim); font-size: 1rem; cursor: pointer; padding: 5px 15px; transition: 0.3s; }
+        .tab-btn.active { color: var(--accent-primary); border-bottom: 2px solid var(--accent-primary); font-weight: 600; }
+        .view { display: none; }
+        .view.active { display: block; }
+        
+        .form-card { background: var(--card-bg); border: 1px solid var(--glass-border); padding: 30px; border-radius: 20px; max-width: 600px; margin: 0 auto; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--text-dim); font-size: 0.9rem; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); border-radius: 10px; color: white; outline: none; }
+        
+        .table-container { width: 100%; overflow-x: auto; background: var(--card-bg); border-radius: 20px; border: 1px solid var(--glass-border); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--glass-border); }
+        th { color: var(--text-dim); font-weight: 500; font-size: 0.85rem; text-transform: uppercase; }
+        
+        .action-btn { padding: 5px 10px; border-radius: 5px; border: none; cursor: pointer; font-size: 0.8rem; margin-right: 5px; }
+        .btn-delete { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid #ef4444; }
+        .btn-edit { background: rgba(59, 130, 246, 0.2); color: #3b82f6; border: 1px solid #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <header>
+        <div class="logo">LUMINA</div>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="switchTab('catalog')" class="active">Discover</a></li>
+                <li><a href="#" onclick="switchTab('management')">Management</a></li>
+                <li><a href="#" onclick="switchTab('records')">Records</a></li>
+            </ul>
+        </nav>
+        <div id="active-user-display" style="color: var(--text-dim); font-size: 0.8rem;">Select Member to Start</div>
+    </header>
+
+    <main class="container">
+        <!-- Tabs for Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" id="btn-catalog" onclick="switchTab('catalog')">Book Catalog</button>
+            <button class="tab-btn" id="btn-management" onclick="switchTab('management')">System Management</button>
+            <button class="tab-btn" id="btn-records" onclick="switchTab('records')">Library Records</button>
+        </div>
+
+        <!-- Catalog View -->
+        <div id="view-catalog" class="view active">
+            <div class="stats-container" id="stats-grid" style="margin-bottom: 40px;">
+                <div class="stat-card">
+                    <h4>Total Books</h4>
+                    <div class="value" id="stat-total-books">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Active Members</h4>
+                    <div class="value" id="stat-total-members">0</div>
+                </div>
+            </div>
+            <div class="book-grid" id="book-grid">
+                <!-- Books injected here -->
+            </div>
+        </div>
+
+        <!-- Management View -->
+        <div id="view-management" class="view">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                <!-- Add Book Form -->
+                <div class="form-card">
+                    <h3 style="margin-bottom: 20px;">Add New Book</h3>
+                    <form id="add-book-form">
+                        <div class="form-group"><label>Title</label><input type="text" name="title" required></div>
+                        <div class="form-group"><label>Author</label><input type="text" name="author" required></div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group"><label>Category</label><input type="text" name="category"></div>
+                            <div class="form-group"><label>Language</label><input type="text" name="language"></div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group"><label>Pages</label><input type="number" name="pages"></div>
+                            <div class="form-group"><label>Rating (0-5)</label><input type="number" step="0.1" name="rating"></div>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Create Book Entry</button>
+                    </form>
+                </div>
+
+                <!-- Add Member Form -->
+                <div class="form-card">
+                    <h3 style="margin-bottom: 20px;">Register Member</h3>
+                    <form id="add-member-form">
+                        <div class="form-group"><label>Full Name</label><input type="text" name="name" required></div>
+                        <div class="form-group"><label>Email Address</label><input type="email" name="email" required></div>
+                        <div class="form-group"><label>Phone (+123...)</label><input type="text" name="phone" required></div>
+                        <div class="form-group"><label>Security Password</label><input type="password" name="password" required></div>
+                        <button type="submit" class="btn-primary" style="width: 100%; background: var(--accent-secondary);">Register Member</button>
+                    </form>
+                </div>
+            </div>
+
+            </div>
+
+            <!-- Books List for Management -->
+            <div style="margin-top: 50px;">
+                <h3 style="margin-bottom: 20px;">Manage Catalog</h3>
+                <div class="table-container">
+                    <table id="books-admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Members List -->
+            <div style="margin-top: 50px;">
+                <h3 style="margin-bottom: 20px;">Manage Members</h3>
+                <div class="table-container">
+                    <table id="members-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Borrowed</th>
+                                <th>Balance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Records View -->
+        <div id="view-records" class="view">
+            <h3 style="margin-bottom: 20px;">Lending History</h3>
+            <div class="table-container">
+                <table id="records-table">
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Book ID</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Global Member Selector Modal (Simple for demo) -->
+    <div id="member-selector-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(10px); z-index:1000; align-items:center; justify-content:center;">
+        <div class="form-card" style="width: 400px;">
+            <h3>Who is performing this action?</h3>
+            <div class="form-group" style="margin-top:20px;">
+                <select id="global-member-select"></select>
+            </div>
+            <button class="btn-primary" onclick="confirmMember()" style="width:100%;">Select & Continue</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

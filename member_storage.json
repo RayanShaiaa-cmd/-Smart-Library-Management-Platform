@@ -1,0 +1,13 @@
+[
+    {
+        "ID": 1,
+        "Name": "RAYAN SHAIAA",
+        "Email": "rayanshaiaa84@gmail.com",
+        "Phone": "+976737142070",
+        "Password": "g5cgkcgkgchk-",
+        "Created_at": "2026-05-12",
+        "Borrowed_books": [],
+        "Max_allowed_books": 5,
+        "Fine_balance": 0
+    }
+]

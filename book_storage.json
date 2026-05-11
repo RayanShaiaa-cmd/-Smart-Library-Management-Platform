@@ -1,0 +1,22 @@
+[
+    {
+        "ID": 2,
+        "Title": "Germany",
+        "Author": "Hocka",
+        "Category": "Sport",
+        "Language": "English",
+        "Pages": 1095,
+        "Rating": 2.0,
+        "Available": true
+    },
+    {
+        "ID": 3,
+        "Title": "Flowers",
+        "Author": "Smanka",
+        "Category": "Education",
+        "Language": "English",
+        "Pages": 982,
+        "Rating": 5.0,
+        "Available": true
+    }
+]
